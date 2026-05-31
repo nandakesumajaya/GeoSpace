@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSpace: Eksplorasi Bentuk 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="grid-bg">
+    <!-- =========================
+         HTML SECTION
+         ========================= -->
+    <section id="landingPage" class="page-section landing-page">
+        <div class="floating-shape shape-float-1" aria-hidden="true"><svg viewBox="0 0 90 70">
+                <polygon points="20,24 45,10 70,24 45,38" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="2" />
+                <polygon points="20,24 45,38 45,62 20,47" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
+                <polygon points="45,38 70,24 70,47 45,62" fill="#2563eb" stroke="#e0f2fe" stroke-width="2" />
+            </svg></div>
+        <div class="floating-shape shape-float-2" aria-hidden="true"><svg viewBox="0 0 90 70">
+                <path d="M25 20 C25 10 65 10 65 20 L65 50 C65 60 25 60 25 50 Z" fill="#38bdf8" stroke="#e0f2fe"
+                    stroke-width="2" />
+                <ellipse cx="45" cy="20" rx="20" ry="8" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="2" />
+                <ellipse cx="45" cy="50" rx="20" ry="8" fill="#2563eb" stroke="#e0f2fe" stroke-width="2" />
+            </svg></div>
+        <div class="floating-shape shape-float-3" aria-hidden="true"><svg viewBox="0 0 90 70">
+                <path d="M45 8 L18 50 C28 60 62 60 72 50 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
+                <path d="M45 8 L72 50 C60 56 30 56 18 50 Z" fill="#2563eb" opacity="0.76" stroke="#e0f2fe"
+                    stroke-width="2" />
+                <ellipse cx="45" cy="50" rx="27" ry="9" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="2" />
+            </svg></div>
+        <div class="landing-shell">
+            <div class="hero-landing">
+                <div>
+                    <h1 class="hero-title mt-4">GeoSpace</h1>
+                    <h2 class="hero-copy text-2xl md:text-4xl font-bold max-w-4xl mt-6">Website Interaktif Geometri
+                        Ruang Berbasis Neurosains untuk Mengembangkan Kecerdasan Visuospasial Siswa</h2>
+                    <p class="hero-copy text-slate-300 text-lg max-w-3xl mt-5">GeoSpace membantu siswa memahami bangun
+                        ruang melalui eksplorasi 3D, jaring-jaring, net builder, spatial memory, mental rotation, dan
+                        active recall quiz.</p>
+                    <div class="hero-actions"><button id="goExploreBtn"
+                            class="btn btn-primary text-xl px-8 py-4 mt-8">Mulai Eksplorasi</button></div>
+                </div>
+            </div>
+
+            <section class="mt-4">
+                <h2 class="text-3xl font-bold mb-5">Mengapa GeoSpace?</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 64 64">
+                                <path d="M18 24 32 16l14 8-14 8-14-8Z" fill="#7dd3fc" stroke="#e0f2fe"
+                                    stroke-width="2" />
+                                <path d="M18 24v18l14 8V32L18 24Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
+                                <path d="M46 24v18l-14 8V32l14-8Z" fill="#2563eb" stroke="#e0f2fe" stroke-width="2" />
+                            </svg></div>
+                        <h3 class="font-bold text-xl">Eksplorasi Bangun Ruang 3D</h3>
+                        <p class="text-slate-300 mt-2">Amati, putar, zoom, dan ubah tampilan bangun ruang.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 64 64">
+                                <circle cx="22" cy="24" r="8" fill="#38bdf8" />
+                                <circle cx="42" cy="24" r="8" fill="#a78bfa" />
+                                <circle cx="32" cy="42" r="8" fill="#22d3ee" />
+                                <path d="M27 27l10 0M25 31l5 7M39 31l-5 7" stroke="#e0f2fe" stroke-width="3"
+                                    stroke-linecap="round" />
+                            </svg></div>
+                        <h3 class="font-bold text-xl">Latihan Spatial Memory</h3>
+                        <p class="text-slate-300 mt-2">Latih daya ingat bentuk dan posisi visual.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 64 64">
+                                <path d="M18 34a15 15 0 0 1 25-11" fill="none" stroke="#67e8f9" stroke-width="5"
+                                    stroke-linecap="round" />
+                                <path d="m45 15 1 13-12-3" fill="none" stroke="#67e8f9" stroke-width="5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M21 42h25" stroke="#a78bfa" stroke-width="5" stroke-linecap="round" />
+                            </svg></div>
+                        <h3 class="font-bold text-xl">Mental Rotation Challenge</h3>
+                        <p class="text-slate-300 mt-2">Bayangkan perubahan orientasi objek secara aktif.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 64 64">
+                                <rect x="25" y="8" width="14" height="14" rx="2" fill="#7dd3fc" />
+                                <rect x="25" y="23" width="14" height="14" rx="2" fill="#38bdf8" />
+                                <rect x="10" y="23" width="14" height="14" rx="2" fill="#2563eb" />
+                                <rect x="40" y="23" width="14" height="14" rx="2" fill="#a78bfa" />
+                                <rect x="25" y="38" width="14" height="14" rx="2" fill="#22d3ee" />
+                            </svg></div>
+                        <h3 class="font-bold text-xl">Net Builder Challenge</h3>
+                        <p class="text-slate-300 mt-2">Susun potongan sisi menjadi jaring-jaring yang tepat.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 64 64">
+                                <path d="M18 14h28a6 6 0 0 1 6 6v30H18a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6Z" fill="#38bdf8"
+                                    stroke="#e0f2fe" stroke-width="2" />
+                                <path d="M24 26h16M24 36h22M24 46h12" stroke="#0f172a" stroke-width="4"
+                                    stroke-linecap="round" />
+                            </svg></div>
+                        <h3 class="font-bold text-xl">Active Recall Quiz</h3>
+                        <p class="text-slate-300 mt-2">Kuatkan konsep melalui kuis reflektif dan pembahasan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-12">
+                <h2 class="text-3xl font-bold mb-5">Tim Pembuat</h2>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="team-card team-card-photo">
+                        <button id="nandaPhotoBtn" class="mentor-photo-button nanda-photo" type="button"
+                            aria-label="Lihat foto ketua tim">
+                            <img src="Foto Nanda Kesumajaya.JPG" alt="I Made Nanda Kesumajaya">
+                        </button>
+                        <h3 class="font-bold text-xl mt-4">Ketua Tim</h3>
+                        <p class="text-slate-300">I Made Nanda Kesumajaya</p>
+                    </div>
+                    <div class="team-card team-card-photo">
+                        <button id="memberPhotoBtn" class="mentor-photo-button" type="button"
+                            aria-label="Lihat foto anggota">
+                            <img src="foto Joe Hans (1).jpg" alt="Kadek Joe Devara">
+                        </button>
+                        <h3 class="font-bold text-xl mt-4">Anggota</h3>
+                        <p class="text-slate-300">Kadek Joe Devara</p>
+                    </div>
+                    <div class="team-card team-card-photo">
+                        <button id="mentorPhotoBtn" class="mentor-photo-button" type="button"
+                            aria-label="Lihat foto guru pembimbing">
+                            <img src="mentor.jpeg" alt="I Wayan Januariawan, S.Pd., M.Si">
+                        </button>
+                        <h3 class="font-bold text-xl mt-4">Guru Pembimbing</h3>
+                        <p class="text-slate-300">I Wayan Januariawan, S.Pd., M.Si</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="site-footer">
+                <p><strong>Copyright © 2026 GeoSpace Team - SMA Negeri 1 Bangli.</strong> All Rights Reserved.</p>
+                <p>Designed by I Made Nanda Kesumajaya</p>
+                <p>Hubungi kami: <a href="mailto:nandakesumajaya@gmail.com">nandakesumajaya@gmail.com</a></p>
+            </footer>
+        </div>
+    </section>
+
+    <main id="explorationPage" class="page-section exploration-page hidden-section">
+        <div class="app-shell">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div>
+                    <p class="small-label">GeoSpace</p>
+                    <h1 class="text-4xl md:text-5xl font-bold">Eksplorasi Bangun Ruang 3D</h1>
+                    <p class="text-slate-300 mt-2">Pilih bangun ruang, atur tampilan, lalu pahami ciri-ciri dan
+                        jaring-jaringnya.</p>
+                </div>
+                <button id="backHomeBtn" class="btn">← Kembali ke Beranda</button>
+            </div>
+
+            <section class="exploration-main">
+                <div class="glass p-4">
+                    <div class="hologram-wrap">
+                        <div id="hologramScene"></div>
+                        <div class="hologram-base"></div>
+                    </div>
+                </div>
+
+                <aside class="glass p-5 control-panel">
+                    <div class="exploration-tools">
+                        <div class="tool-section shape-picker">
+                            <h2 class="text-2xl font-bold mb-3">Pilihan Bangun Ruang</h2>
+                            <div id="shapeCards"></div>
+                        </div>
+
+                        <div class="tool-section">
+                            <h3 class="font-bold text-cyan-200 mb-2">Mode Tampilan</h3>
+                            <div class="tool-row mode-row">
+                                <button class="tool-button active" data-mode="solid">Solid</button>
+                                <button class="tool-button" data-mode="wireframe">Kerangka</button>
+                                <button class="tool-button" data-mode="xray">X-Ray</button>
+                            </div>
+                        </div>
+
+                        <div class="tool-section">
+                            <h3 class="font-bold text-cyan-200 mb-2">Pilihan Warna</h3>
+                            <div class="tool-row color-row">
+                                <button class="color-button active" data-color="#38bdf8" style="background:#38bdf8"
+                                    aria-label="Biru"></button>
+                                <button class="color-button" data-color="#a855f7" style="background:#a855f7"
+                                    aria-label="Ungu"></button>
+                                <button class="color-button" data-color="#ec4899" style="background:#ec4899"
+                                    aria-label="Pink"></button>
+                                <button class="color-button" data-color="#22c55e" style="background:#22c55e"
+                                    aria-label="Hijau"></button>
+                                <button class="color-button" data-color="#facc15" style="background:#facc15"
+                                    aria-label="Kuning"></button>
+                                <button class="color-button" data-color="#ef4444" style="background:#ef4444"
+                                    aria-label="Merah"></button>
+                            </div>
+                        </div>
+
+                        <div class="tool-section">
+                            <h3 class="font-bold text-cyan-200 mb-2">Rotasi</h3>
+                            <div class="tool-row rotation-row">
+                                <button class="tool-button" data-rotate="left">← Kiri</button>
+                                <button class="tool-button" data-rotate="right">Kanan →</button>
+                                <button class="tool-button" data-rotate="up">↑ Atas</button>
+                                <button class="tool-button" data-rotate="down">↓ Bawah</button>
+                            </div>
+                            <div class="tool-row rotation-row mt-3">
+                                <button id="resetViewBtn" class="tool-button">Reset Tampilan</button>
+                                <button id="autoRotateBtn" class="tool-button">Putar Otomatis</button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="grid lg:grid-cols-2 gap-6 mt-6">
+                <article class="glass p-6">
+                    <h2 id="shapeTitle" class="text-3xl font-bold text-cyan-200">Kubus</h2>
+                    <p id="shapeDescription" class="text-slate-300 mt-3"></p>
+                    <div class="grid grid-cols-3 gap-3 mt-5">
+                        <div class="info-stat">
+                            <p class="text-slate-400 text-sm">Sisi</p><strong id="shapeFaces"
+                                class="text-2xl text-cyan-200">6</strong>
+                        </div>
+                        <div class="info-stat">
+                            <p class="text-slate-400 text-sm">Rusuk</p><strong id="shapeEdges"
+                                class="text-2xl text-cyan-200">12</strong>
+                        </div>
+                        <div class="info-stat">
+                            <p class="text-slate-400 text-sm">Titik Sudut</p><strong id="shapeVertices"
+                                class="text-2xl text-cyan-200">8</strong>
+                        </div>
+                    </div>
+                    <div class="mt-5">
+                        <h3 class="font-bold text-cyan-200">Contoh Benda Sekitar</h3>
+                        <p id="shapeExamples" class="text-slate-300 mt-2"></p>
+                    </div>
+                </article>
+
+                <article class="glass p-6">
+                    <h2 class="text-3xl font-bold text-cyan-200">Jaring-Jaring</h2>
+                    <p id="netDescription" class="text-slate-300 mt-3"></p>
+                    <div id="netPattern" class="net-stage mt-4"></div>
+                </article>
+            </section>
+
+            <section class="glass p-6 mt-6">
+                <div class="text-center max-w-4xl mx-auto">
+                    <div>
+                        <p class="small-label">Latihan Konsep</p>
+                        <h2 class="text-2xl font-bold text-blue-100 mt-1">💡 Active Recall Quiz</h2>
+                        <p class="text-slate-300 mt-2">Uji ulang konsep sisi, rusuk, titik sudut, contoh nyata, dan
+                            jaring-jaring setelah mengamati bangun ruang.</p>
+                    </div>
+                    <button id="goQuizBtn" class="btn btn-primary mt-5">Mulai Active Recall</button>
+                </div>
+                <div id="explorationQuizPanel" class="game-panel hidden-section mt-5"></div>
+            </section>
+
+            <section class="text-center mt-8">
+                <button id="goAbilityBtn" class="btn btn-primary text-xl px-8 py-4">🧠 Uji Kemampuan</button>
+            </section>
+
+            <footer class="site-footer">
+                <p><strong>Copyright © 2026 GeoSpace Team - SMA Negeri 1 Bangli.</strong> All Rights Reserved.</p>
+                <p>Designed by I Made Nanda Kesumajaya</p>
+                <p>Hubungi kami: <a href="mailto:nandakesumajaya@gmail.com">nandakesumajaya@gmail.com</a></p>
+            </footer>
+        </div>
+    </main>
+
+    <section id="abilityPage" class="page-section ability-section hidden-section">
+        <div class="ability-shell">
+            <button id="backExploreBtn" class="btn mb-6">← Kembali ke Eksplorasi</button>
+            <div class="flex flex-wrap justify-between gap-5 mb-6">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold">✦ Uji Kemampuan Visuospasial</h1>
+                    <p class="text-slate-300 max-w-3xl mt-4">Latih memori spasial, rotasi mental, dan pemahaman bangun
+                        ruang melalui tantangan interaktif.</p>
+                </div>
+                <div class="score-board">
+                    <div class="score-pill"><span>Skor</span><strong id="abilityScore">0</strong></div>
+                    <div class="score-pill"><span>Level sementara</span><strong id="abilityLevel">Explorer</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <button class="game-card" data-game="memory">
+                    <div class="game-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+                            <path d="M18 22 32 14l14 8-14 8-14-8Z" fill="#7dd3fc" stroke="#e0f2fe" stroke-width="2" />
+                            <path d="M18 22v17l14 9V30L18 22Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
+                            <path d="M46 22v17l-14 9V30l14-8Z" fill="#2563eb" stroke="#e0f2fe" stroke-width="2" />
+                            <circle cx="48" cy="16" r="5" fill="#a78bfa" />
+                            <circle cx="15" cy="47" r="4" fill="#22d3ee" />
+                        </svg></div>
+                    <h2 class="text-xl font-bold text-cyan-200">Spatial Memory Challenge</h2>
+                    <p class="text-slate-300 mt-2">Ingat tiga bangun ruang yang berpindah posisi cepat.</p>
+                </button>
+                <button class="game-card" data-game="rotation">
+                    <div class="game-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+                            <path d="M20 34a14 14 0 0 1 24-10" fill="none" stroke="#67e8f9" stroke-width="5"
+                                stroke-linecap="round" />
+                            <path d="m45 15 1 13-12-3" fill="none" stroke="#67e8f9" stroke-width="5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M18 38 32 30l14 8-14 8-14-8Z" fill="#93c5fd" stroke="#e0f2fe" stroke-width="2" />
+                            <path d="M18 38v10l14 8V46L18 38Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
+                            <path d="M46 38v10l-14 8V46l14-8Z" fill="#6366f1" stroke="#e0f2fe" stroke-width="2" />
+                        </svg></div>
+                    <h2 class="text-xl font-bold text-purple-200">Mental Rotation Challenge</h2>
+                    <p class="text-slate-300 mt-2">Bayangkan orientasi sisi kubus setelah diputar.</p>
+                </button>
+                <button class="game-card" data-game="netbuilder">
+                    <div class="game-icon" aria-hidden="true"><svg viewBox="0 0 64 64">
+                            <rect x="25" y="8" width="14" height="14" rx="2" fill="#7dd3fc" stroke="#e0f2fe"
+                                stroke-width="2" />
+                            <rect x="25" y="23" width="14" height="14" rx="2" fill="#38bdf8" stroke="#e0f2fe"
+                                stroke-width="2" />
+                            <rect x="10" y="23" width="14" height="14" rx="2" fill="#2563eb" stroke="#e0f2fe"
+                                stroke-width="2" />
+                            <rect x="40" y="23" width="14" height="14" rx="2" fill="#a78bfa" stroke="#e0f2fe"
+                                stroke-width="2" />
+                            <rect x="25" y="38" width="14" height="14" rx="2" fill="#22d3ee" stroke="#e0f2fe"
+                                stroke-width="2" />
+                            <path d="M12 54h40" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" />
+                        </svg></div>
+                    <h2 class="text-xl font-bold text-blue-200">Net Builder Challenge</h2>
+                    <p class="text-slate-300 mt-2">Susun potongan sisi 2D menjadi jaring-jaring bangun ruang yang benar.
+                    </p>
+                </button>
+            </div>
+
+            <div id="gamePanel" class="game-panel">
+                <p class="text-slate-300 text-center">Pilih salah satu tantangan untuk mulai bermain.</p>
+            </div>
+
+            <footer class="site-footer">
+                <p><strong>Copyright © 2026 GeoSpace Team - SMA Negeri 1 Bangli.</strong> All Rights Reserved.</p>
+                <p>Designed by I Made Nanda Kesumajaya</p>
+                <p>Hubungi kami: <a href="mailto:nandakesumajaya@gmail.com">nandakesumajaya@gmail.com</a></p>
+            </footer>
+        </div>
+    </section>
+
+    <div id="teamPhotoModal" class="photo-modal" aria-hidden="true">
+        <button id="teamPhotoClose" class="photo-modal-close" type="button" aria-label="Tutup foto">×</button>
+        <img id="teamPhotoPreview" src="mentor.jpeg" alt="Foto tim GeoSpace">
+    </div>
+
+    <div id="quizIntroModal" class="photo-modal" aria-hidden="true">
+        <button id="quizIntroClose" class="photo-modal-close z-10" type="button"
+            aria-label="Tutup penjelasan quiz">×</button>
+        <div class="glass p-6 max-w-3xl w-full ">
+            <p class="small-label">Active Recall Quiz</p>
+            <h2 class="text-3xl font-bold text-cyan-200 mt-2">Aturan 3 Sesi</h2>
+            <p class="text-slate-300 mt-3">Quiz ini terdiri dari 3 sesi. Setiap sesi berisi 20 soal dan tingkat
+                kesulitannya meningkat secara bertahap.</p>
+            <div class="grid md:grid-cols-3 gap-4 mt-5 text-left">
+                <div class="feature-card">
+                    <h3 class="font-bold text-xl text-cyan-100">Sesi 1</h3>
+                    <p class="text-slate-300 mt-2">Dasar bangun ruang: sisi, rusuk, titik sudut, contoh benda, dan
+                        jaring-jaring sederhana.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="font-bold text-xl text-purple-100">Sesi 2</h3>
+                    <p class="text-slate-300 mt-2">Analisis hubungan antar bangun, bentuk alas, selimut, dan
+                        perbandingan ciri.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="font-bold text-xl text-blue-100">Sesi 3</h3>
+                    <p class="text-slate-300 mt-2">Soal penalaran paling sulit tentang lipatan, visualisasi, dan
+                        evaluasi jaring-jaring.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mt-6">
+                <button id="quizIntroStartBtn" class="btn btn-primary">Mulai Sesi 1</button>
+                <button id="quizIntroCancelBtn" class="btn">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
